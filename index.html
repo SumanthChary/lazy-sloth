@@ -160,6 +160,10 @@ h1 { margin: 6px 0 2px; font: 700 clamp(1.45rem, 4.6vw, 2rem)/1.05 var(--font-di
   .btn { transition: none; }
 }
 </style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <noscript><p style="padding:24px;font:600 1.1rem system-ui">The sloth needs JavaScript to hang out. He is doing nothing in the meantime.</p></noscript>
@@ -218,6 +222,7 @@ const SMALL = Math.min(window.innerWidth, window.innerHeight) < 700;
 const POSTER = new URLSearchParams(location.search).has("poster");
 const SITE = /^https?:$/.test(location.protocol) ? location.origin : "https://lazy-sloth.vercel.app";
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SMALL ? 1.5 : 1.75));
+const track = (name, data) => { try { if (window.va) window.va("event", { name: name, data: data }); } catch (e) {} };
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
@@ -672,6 +677,7 @@ function startFeed(auto) {
   return true;
 }
 function pet() {
+  if (pets === 0) track("first_pet");
   pets++; petsEl.textContent = pets; chill = Math.min(100, chill + 3);
   if (!love.pending && tA > love.until) { love.pending = true; love.at = tA + 2.4; }
 }
@@ -679,19 +685,21 @@ function doSomething() {
   chill = Math.max(0, chill - 6);
   if (!bgPending) { bgPending = true; setTimeout(() => { toast(NOTICE[Math.floor(Math.random() * NOTICE.length)]); bgPending = false; }, 3500); }
 }
-feedBtn.addEventListener("click", () => { if (!startFeed(false)) toast("Sloth is busy", "Please wait. He is also busy doing nothing."); });
-moodBtn.addEventListener("click", () => { jump = Math.floor(phase) + 1; });
-soundBtn.addEventListener("click", () => setSound(!audioOn));
+feedBtn.addEventListener("click", () => { track("feed_leaf"); if (!startFeed(false)) toast("Sloth is busy", "Please wait. He is also busy doing nothing."); });
+moodBtn.addEventListener("click", () => { jump = Math.floor(phase) + 1; track("change_sky"); });
+soundBtn.addEventListener("click", () => { setSound(!audioOn); if (audioOn) track("sound_on"); });
 const TOUCH = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 const canShare = TOUCH && typeof navigator.share === "function";
 if (canShare) copyBtn.textContent = "Share";
 copyBtn.addEventListener("click", () => {
+  track(canShare ? "share" : "copy_caption", { seconds: Math.floor(elapsed) });
   if (canShare) { navigator.share({ title: "Do Nothing Sloth", text: caption(), url: SITE + "/" }).catch(() => {}); return; }
   const text = caption() + " " + SITE + "/", done = () => toast("Caption copied", "The link is included. Paste it anywhere.");
   const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) { toast("Couldn't copy", text); } document.body.removeChild(ta); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 });
 xBtn.addEventListener("pointerdown", () => { xBtn.href = xUrl(); });
+xBtn.addEventListener("click", () => track("post_to_x", { seconds: Math.floor(elapsed) }));
 xBtn.addEventListener("focus", () => { xBtn.href = xUrl(); });
 document.addEventListener("keydown", (e) => {
   if (e.target && e.target.closest && e.target.closest("button,a")) return;
@@ -741,7 +749,7 @@ function saveClip() {
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
-recBtn.addEventListener("click", () => { if (rec) return; if (clip) saveClip(); else startRecording(); });
+recBtn.addEventListener("click", () => { if (rec) return; if (clip) { track("save_clip"); saveClip(); } else { track("record_clip"); startRecording(); } });
 function drawClipFrame() {
   const W = recCanvas.width, H = recCanvas.height, c = recCtx, s = Math.max(W, H) / 1280;
   c.drawImage(canvas, 0, 0, W, H);
@@ -897,7 +905,7 @@ function frame(now) {
     bestEl.textContent = fmt(best);
     xBtn.href = xUrl();
     let last = null; ACH.forEach((ac2) => { if (!ac2.done && s >= ac2.t) { ac2.done = true; last = ac2; } });
-    if (last) toast(last.title, last.body, true);
+    if (last) { toast(last.title, last.body, true); track("reached", { seconds: last.t }); }
   }
   const ct = Math.round(chill) + "%"; if (ct !== lastChillTxt) { lastChillTxt = ct; chillPct.textContent = ct; chillBar.style.width = chill.toFixed(1) + "%"; }
 
