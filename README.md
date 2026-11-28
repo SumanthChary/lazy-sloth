@@ -24,7 +24,7 @@ It's a single static page, so any static server works:
 npx serve .
 ```
 
-Live at https://lazy-sloth.vercel.app. Locally, open the address `npx serve` prints. To regenerate the link-preview image, open `/?poster=1` in a 1200×630 window and take a screenshot as `og.png`.
+Live at https://do-nothing-sloth.vercel.app. Locally, open the address `npx serve` prints. To regenerate the link-preview image, open `/?poster=1` in a 1200×630 window and take a screenshot as `og.png`.
 
 ## Analytics
 
