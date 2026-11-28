@@ -7,20 +7,20 @@
 <meta name="description" content="A 3D game where a sloth hangs on a branch, eats leaves and does absolutely nothing. Objective: none. Controls: optional.">
 <meta name="theme-color" content="#bfe3f2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="__SITE__/">
+<link rel="canonical" href="https://lazy-sloth.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Do Nothing Sloth">
 <meta property="og:title" content="Do Nothing Sloth">
 <meta property="og:description" content="Objective: none. Controls: optional. Hang out with a sloth and do absolutely nothing.">
-<meta property="og:url" content="__SITE__/">
-<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:url" content="https://lazy-sloth.vercel.app/">
+<meta property="og:image" content="https://lazy-sloth.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A low-poly 3D sloth hanging from a branch at golden hour, thinking: no thoughts.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Do Nothing Sloth">
 <meta name="twitter:description" content="Objective: none. Controls: optional. How long can you do nothing?">
-<meta name="twitter:image" content="__SITE__/og.png">
+<meta name="twitter:image" content="https://lazy-sloth.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -216,7 +216,7 @@ const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motio
 const MU = THREE.MathUtils;
 const SMALL = Math.min(window.innerWidth, window.innerHeight) < 700;
 const POSTER = new URLSearchParams(location.search).has("poster");
-const SITE = /^https?:$/.test(location.protocol) ? location.origin : "__SITE__";
+const SITE = /^https?:$/.test(location.protocol) ? location.origin : "https://lazy-sloth.vercel.app";
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SMALL ? 1.5 : 1.75));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
