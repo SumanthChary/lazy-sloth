@@ -26,6 +26,21 @@ npx serve .
 
 Live at https://lazy-sloth.vercel.app. Locally, open the address `npx serve` prints. To regenerate the link-preview image, open `/?poster=1` in a 1200×630 window and take a screenshot as `og.png`.
 
+## Analytics
+
+The page uses Vercel Web Analytics through the plain-HTML snippet (`/_vercel/insights/script.js`), so there's no npm package or build step. Turn it on once under **Project → Analytics → Enable**; Vercel serves the script from the next deployment on.
+
+Custom events sent with `window.va("event", …)`:
+
+| Event | When |
+| --- | --- |
+| `feed_leaf`, `change_sky`, `sound_on`, `first_pet` | the visitor does something (sorry, sloth) |
+| `record_clip`, `save_clip` | clip recording and saving |
+| `post_to_x`, `share`, `copy_caption` | sharing, with `seconds` spent doing nothing |
+| `reached` | an achievement milestone, with `seconds` (5 to 600) |
+
+Custom events show up on paid Vercel plans; page views, visitors, referrers and countries work on every plan.
+
 ## Tech
 
 - [three.js](https://threejs.org/) r128 from cdnjs, with no build step
