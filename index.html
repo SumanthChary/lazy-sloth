@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  /* the old address sends visitors to the main one, where analytics is on */
+  if (location.hostname === "lazy-sloth.vercel.app") location.replace("https://do-nothing-sloth.vercel.app" + location.pathname + location.search + location.hash);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Do Nothing Sloth</title>
 <meta name="description" content="A 3D game where a sloth hangs on a branch, eats leaves and does absolutely nothing. Objective: none. Controls: optional.">
