@@ -26,6 +26,14 @@ npx serve .
 
 Live at https://do-nothing-sloth.vercel.app. Locally, open the address `npx serve` prints. To regenerate the link-preview image, open `/?poster=1` in a 1200×630 window and take a screenshot as `og.png`.
 
+## itch.io build
+
+```bash
+python3 scripts/build-itch.py
+```
+
+This writes `dist/do-nothing-sloth-itch.zip`: the same game with three.js and the fonts bundled, no analytics, and relative paths, ready to upload as an HTML game on itch.io or other game portals.
+
 ## Analytics
 
 The page uses Vercel Web Analytics through the plain-HTML snippet (`/_vercel/insights/script.js`), so there's no npm package or build step. Turn it on once under **Project → Analytics → Enable**; Vercel serves the script from the next deployment on.
